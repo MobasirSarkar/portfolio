@@ -1,0 +1,5 @@
+.status { padding: var(--space-6) 0 var(--space-section); }
+.text { max-width: 31em; margin-top: 0.8em; font: 400 var(--lead)/1.5 var(--hand); word-spacing: var(--hand-space); }
+.text > * + * { margin-left: var(--space-4); }
+.again { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--hairline); text-underline-offset: var(--underline-offset); }
+.sky { width: 100%; height: var(--status-height); margin-top: var(--space-5); }

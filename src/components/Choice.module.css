@@ -1,0 +1,9 @@
+.row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) 28px; margin-top: var(--space-3); }
+.option, .action { padding: var(--space-1) 0; }
+.option { color: var(--muted); }
+.option[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: inherit; margin-left: auto; }
+.action { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--hairline); text-underline-offset: var(--underline-offset); }
+.action:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+@media (hover: hover) { .option:hover, .action:not(:disabled):hover { color: var(--text); } }
+@media (max-width: 820px) { .actions { margin-left: 0; } }

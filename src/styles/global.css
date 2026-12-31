@@ -1,0 +1,68 @@
+@import "./tokens.css";
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--edge);
+  scrollbar-color: var(--line) var(--bg);
+  scrollbar-gutter: stable;
+}
+
+body { overflow-x: clip; color: var(--text); font: 400 var(--body)/1.6 var(--font); }
+::selection { background: var(--ink); color: var(--bg); }
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--hairline);
+  text-decoration-color: var(--muted);
+  text-underline-offset: var(--underline-offset);
+}
+
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+canvas, svg, img, video { display: block; }
+:focus-visible { outline: var(--focus) solid var(--ink); outline-offset: var(--underline-offset); }
+h1, h2, h3 { font-family: var(--hand); font-weight: 400; word-spacing: var(--hand-space); text-wrap: balance; }
+h1 { font-size: var(--title); line-height: 1.15; }
+h2 { font-size: var(--h2); line-height: 1.2; }
+h3 { font-size: var(--h3); line-height: 1.25; }
+
+.wrap { width: min(var(--page), 100% - 2 * var(--edge)); margin-inline: auto; }
+.muted { color: var(--muted); }
+/* What to read first, then details in grey, with only the numbers bright. */
+.lead { max-width: 33em; margin-top: var(--space-4); font-size: var(--read); line-height: 1.5; text-wrap: pretty; }
+.note { margin-top: var(--space-1); color: var(--muted); font-size: var(--small); }
+.stack { margin-top: var(--space-4); color: var(--muted); font-size: var(--small); }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-4); }
+.section { padding-top: var(--space-section); }
+.entry { padding-top: var(--space-entry); }
+
+/* A pencil line. The filter in `Document` breaks its edge up like wax on a glass plate. */
+.pen {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#wax);
+}
+
+/* A drawing: a canvas with pencil marks over it. */
+canvas[data-lost] { visibility: hidden; }
+.picture { position: relative; margin-top: var(--space-3); }
+.picture canvas { width: 100%; touch-action: pan-y; }
+.picture > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.picture text { fill: var(--ink); stroke: var(--bg); stroke-width: 7px; paint-order: stroke; font: var(--note) var(--hand); }
+
+@media (hover: hover) {
+  a:hover { color: var(--ink); text-decoration-color: currentColor; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+
+/* Changing the light develops the new picture outwards from the switch. */
+.developing::view-transition-old(root), .developing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -1,0 +1,11 @@
+.project { padding-top: var(--space-6); }
+.project > :global(.lead) { max-width: 31em; font-size: var(--lead); line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-2) 28px; margin-top: var(--space-4); }
+.project > :global(.stack) { margin-top: var(--space-3); }
+.project h2 { margin-top: var(--space-entry); font-size: var(--h3); }
+.text p, .text ul { max-width: 37em; margin-top: var(--space-3); }
+.text ul { padding-left: 1.1em; }
+.text li { margin-top: var(--space-2); }
+.text li::marker { color: var(--ink); }
+.project video { width: 100%; height: auto; margin-top: var(--space-4); border: var(--hairline) solid var(--line); }
+.next { margin-top: var(--space-entry); font-size: var(--lead); }
