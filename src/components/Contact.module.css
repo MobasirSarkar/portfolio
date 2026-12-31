@@ -1,0 +1,3 @@
+.mail { position: relative; z-index: 1; display: inline-block; margin-top: var(--space-4); font-size: var(--mail); text-decoration: none; }
+.underline { position: absolute; bottom: -6px; left: -2px; width: calc(100% + 4px); height: 9px; overflow: visible; }
+.landing { width: 100%; height: var(--landing-height); margin-top: var(--landing-lift); pointer-events: none; }

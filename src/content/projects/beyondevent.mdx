@@ -1,0 +1,49 @@
+---
+order: 3
+name: BeyondEvent
+summary: Draw a distributed system, run it, and watch the events move. Break it on purpose, then replay the run to see why it broke.
+result: Every run can be replayed event by event.
+repo: https://github.com/BeyondEvent/platform
+stack: [React, Node.js, Fastify, PostgreSQL, Redis Streams, Socket.IO, Docker]
+video:
+  src: https://pub-f544b863298a4f68b748bf974d81e13c.r2.dev/beyond-events.mp4
+  poster: /posters/beyondevent.webp
+  width: 1600
+  height: 770
+  alt: The BeyondEvent editor with a system drawn as connected services
+  size: 88 MB
+---
+## One bus, and everything listens to it
+
+You draw services and connect them in the browser. A run walks through your drawing and publishes events. Anything that wants to react subscribes to the bus, so a real worker of yours can join a simulated run without the drawing changing.
+
+<Diagram
+  title="How BeyondEvent runs and records a system"
+  description="The dashboard talks to a Fastify API. The API publishes events to the event bus. Workers subscribe to the bus. A recorder saves every event to PostgreSQL, and the API replays from there."
+  height={264}
+  nodes={[
+    { x: 0, y: 40, name: "Dashboard", text: "React" },
+    { x: 284, y: 40, name: "API", text: "Fastify" },
+    { x: 568, y: 40, name: "Event bus", text: "memory or Redis", focal: true },
+    { x: 852, y: 40, name: "Your workers", text: "worker SDK" },
+    { x: 284, y: 188, name: "PostgreSQL", text: "systems and events" },
+    { x: 568, y: 188, name: "Recorder", text: "saves every event" },
+    { x: 852, y: 188, name: "Worker runner", text: "made in the browser" },
+  ]}
+  lines={[
+    { points: [[188, 76], [284, 76]], label: "live", at: [236, 60] },
+    { points: [[472, 76], [568, 76]], label: "publish", at: [520, 60] },
+    { points: [[756, 64], [852, 64]], label: "events", at: [804, 48] },
+    { points: [[756, 92], [804, 92], [804, 224], [852, 224]] },
+    { points: [[662, 112], [662, 188]] },
+    { points: [[568, 224], [472, 224]], label: "save", at: [520, 208] },
+    { points: [[378, 188], [378, 112]], label: "replay", at: [416, 150] },
+  ]}
+/>
+
+## What is real and what is simulated
+
+- The event bus, recording, replay, tracing and workers are real.
+- The services in your drawing are simulated, so one command gives you a full sandbox.
+- Faults, delays and duplicates are added when an event is published. No process is killed.
+- Each event carries the ids of what caused it, so you can follow a failure back to its start.

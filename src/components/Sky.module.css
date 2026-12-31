@@ -1,0 +1,66 @@
+/*
+ * The whole sky is laid out here: where Orion's middle is, how many pixels one degree takes,
+ * and where the Moon hangs. The scripts only read these places, so the first frame is already right.
+ */
+.sky {
+  --height: max(100svh, 600px);
+  --below: calc(var(--menu-height) + var(--menu-gap));
+  --degree: clamp(8.6px, (var(--height) - 598px) / 27, 13.6px);
+  --middle-x: clamp(38.5%, 50.4vw - 141px, 43%);
+  --middle-y: calc(clamp(34px, (var(--height) - 648px) * 0.13 + 34px, 66px) + 14.6 * var(--degree));
+  --moon: calc(2 * min(25vh, 13.2vw));
+  --moon-x: 87.5%;
+  --moon-y: 30%;
+  --fade: 190px;
+
+  position: relative;
+  height: var(--height);
+  overflow-x: clip;
+}
+.stars, .spare, .drawn { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+.stars, .spare { height: calc(100% + var(--fade)); }
+.spare { visibility: hidden; }
+.stars[data-lost] + .spare { visibility: visible; }
+.stars { opacity: 0; transition: opacity var(--calm); }
+.stars[data-ready] { opacity: 1; }
+.drawn { height: 100%; }
+.origin { position: absolute; top: var(--middle-y); left: var(--middle-x); width: var(--degree); }
+.moon { position: absolute; top: var(--moon-y); left: var(--moon-x); width: var(--moon); height: var(--moon); translate: -50% -50%; pointer-events: none; }
+
+.mark {
+  --x: var(--wide-x); --y: var(--wide-y); --side: var(--wide-side); --gap: 16px;
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--middle-y) + var(--y) * var(--degree));
+  left: calc(var(--middle-x) + var(--x) * var(--degree));
+  color: var(--ink);
+  font: 400 var(--star)/1.15 var(--hand);
+  word-spacing: var(--hand-space);
+  text-decoration: none;
+}
+/* `--side` is -1 when the name is on the left of its star. */
+.label { position: absolute; top: -0.62em; left: calc((1 + 2 * var(--side)) * var(--gap)); translate: calc(var(--side) * 100%); width: max-content; }
+.label b { display: block; font-weight: inherit; }
+.label span { display: block; margin-top: 0.16em; color: var(--muted); font-size: var(--caption); }
+.mark:focus-visible { outline: none; }
+.mark:focus-visible .label { outline: var(--focus) solid var(--ink); outline-offset: var(--underline-offset); }
+.mark:hover .label span { color: var(--text); }
+
+.wrap { position: absolute; right: 0; bottom: var(--below); left: 0; }
+.intro { pointer-events: none; }
+.intro a { pointer-events: auto; }
+.intro h1 { width: max-content; margin-left: -0.02em; font-size: var(--name); line-height: 1.1; white-space: nowrap; }
+.intro p { max-width: 27em; margin-top: 0.35em; font: 400 var(--lead)/1.5 var(--hand); word-spacing: var(--hand-space); text-wrap: pretty; }
+.intro .phone { display: none; }
+
+/* Until the ship writes the name it stays hidden. If the ship never comes, the name shows by itself. */
+:global([data-opening]) .intro h1 { opacity: 0; animation: appear 0s 4s forwards; }
+@keyframes appear { to { opacity: 1; } }
+
+@media (max-width: 1180px), (max-height: 760px) { .label span { display: none; } }
+@media (max-width: 820px) {
+  .sky { --degree: 8.4px; --middle-x: 50%; --middle-y: 176px; --moon: 45vw; --moon-x: 90%; --moon-y: 84px; height: auto; }
+  .mark { --x: var(--phone-x); --y: var(--phone-y); --side: var(--phone-side); }
+  .wrap { position: static; padding: 366px 0 calc(var(--below) - 6px); }
+  .intro .phone { display: block; }
+}

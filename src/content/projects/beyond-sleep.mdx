@@ -1,0 +1,59 @@
+---
+order: 1
+name: Beyond Sleep
+star: Procyon
+note: open source, in Go
+summary: An open-source Go engine that runs coding agents on goals you write down. You review tested pull requests in the morning.
+result: 47 of 50 tasks have ended with passing tests.
+repo: https://github.com/MobasirSarkar/beyondsleep
+why: I wanted coding agents to keep working at night without me watching them, so I built it for myself. I use it **every day** on production code.
+needs:
+  - "Work unwatched: every task has a **deadline** and a **spending limit**."
+  - "Fix its own mistakes: when the tests fail, the **same session** wakes up with the error log."
+  - "Leave the last word to me: it **never** merges or releases."
+drawing:
+  kind: night
+  from: "23:00"
+  to: "07:00"
+  steps:
+    - { at: "23:00", text: You write down a goal and go to bed. }
+    - { at: "23:30", text: The agent is working. Its deadline and budget are set. }
+    - { at: "01:45", text: The agent opens a pull request. }
+    - { at: "02:20", text: The tests fail. The same session wakes up with the error log. }
+    - { at: "04:00", text: The fix is pushed. The tests run again. }
+    - { at: "04:45", text: The tests pass. The agent stops. }
+    - { at: "06:30", text: Morning. The pull request is waiting for your review. }
+stack: [Go, SQLite, Claude Code, GitHub Actions]
+---
+## How a night goes
+
+You write a mission: one goal, the reason for it, and what counts as done. The engine starts one agent session on it and then waits for the tests. If they fail, it wakes the same session with the error log, so the agent still remembers what it tried.
+
+<Diagram
+  title="How Beyond Sleep takes a goal to a tested pull request"
+  description="A mission file starts the engine, which runs one agent session. The session opens a pull request and the tests run. Failing tests go back to the engine, passing ones go to you for review."
+  height={332}
+  nodes={[
+    { x: 0, y: 40, name: "Mission file", text: "goal, reason, deadline" },
+    { x: 284, y: 40, name: "Beyond Sleep", text: "the engine", focal: true },
+    { x: 568, y: 40, name: "Agent session", text: "one for each mission" },
+    { x: 852, y: 40, name: "Pull request", text: "on GitHub" },
+    { x: 852, y: 220, name: "Tests", text: "GitHub Actions" },
+    { x: 0, y: 236, name: "You", text: "review and merge" },
+  ]}
+  lines={[
+    { points: [[188, 76], [284, 76]], label: "start", at: [236, 60] },
+    { points: [[472, 76], [568, 76]], label: "run", at: [520, 60] },
+    { points: [[756, 76], [852, 76]], label: "push", at: [804, 60] },
+    { points: [[946, 112], [946, 220]] },
+    { points: [[852, 240], [378, 240], [378, 112]], label: "tests fail: resume with the log", at: [616, 224], focal: true },
+    { points: [[852, 272], [188, 272]], label: "tests pass", at: [616, 290] },
+  ]}
+/>
+
+## What keeps it safe
+
+- It never merges and never releases. Those steps stay with you.
+- A guard blocks pushes to the main branch, merges, tags and skipped git hooks.
+- Every task has a deadline and a spending limit.
+- It survives restarts and missed events without repeating work, and has 370+ tests of its own.

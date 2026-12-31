@@ -1,0 +1,25 @@
+.tally { height: var(--tally-height); }
+.dispatch canvas { height: var(--dispatch-height); }
+.dispatch canvas + canvas { position: absolute; inset: 0; cursor: crosshair; }
+/* The cars and the rider come when the map is there. */
+.dispatch canvas + canvas, .dispatch svg { opacity: 0; transition: opacity var(--quick); }
+.dispatch[data-drawn] canvas + canvas, .dispatch[data-drawn] svg { opacity: 1; }
+
+.fleet { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: var(--column-gap); }
+.fleet canvas { width: 100%; height: var(--fleet-height); cursor: grab; touch-action: pan-y; }
+.fleet canvas:active { cursor: grabbing; }
+.count { font-size: var(--count); line-height: 1; font-variant-numeric: tabular-nums; }
+
+.night { margin-top: var(--space-5); }
+.night canvas { height: var(--night-height); }
+.night canvas { cursor: ew-resize; }
+/* The two words are not equally long, so the space is kept for the longer one. */
+.play { min-width: 8.4em; text-align: right; }
+.slider { width: 100%; height: 34px; margin-top: var(--space-1); appearance: none; background: none; cursor: ew-resize; }
+.slider::-webkit-slider-runnable-track { height: var(--hairline); background: var(--muted); }
+.slider::-moz-range-track { height: var(--hairline); background: var(--muted); }
+.slider::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -12px; border: 3px solid var(--ink); border-radius: 50%; appearance: none; background: var(--bg); }
+.slider::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid var(--ink); border-radius: 50%; background: var(--bg); }
+.hours { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--small); }
+
+@media (max-width: 820px) { .fleet { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }

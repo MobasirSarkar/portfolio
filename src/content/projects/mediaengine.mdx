@@ -1,0 +1,47 @@
+---
+order: 2
+name: MediaEngine
+summary: Uploads large media in parallel and converts it in the background.
+result: 500+ jobs a minute, with 65% less server memory in peak load tests.
+repo: https://github.com/MobasirSarkar/MediaEngine
+stack: [Go, NATS JetStream, PostgreSQL, S3, FFmpeg, Docker]
+video:
+  src: https://pub-f544b863298a4f68b748bf974d81e13c.r2.dev/media_pipeline.mp4
+  poster: /posters/mediaengine.webp
+  width: 1600
+  height: 776
+  alt: The MediaEngine dashboard with an upload in progress
+  size: 32 MB
+---
+## The file never passes through the server
+
+The browser asks the API for an upload, gets signed links back, and sends the pieces straight to storage, six at a time. The API only keeps track of which pieces have arrived.
+
+<Diagram
+  title="How MediaEngine takes in and converts a file"
+  description="The browser talks to the Go API and uploads pieces straight to S3 storage. The API announces finished uploads on NATS JetStream. Workers pick them up, read files from storage and record progress in PostgreSQL."
+  height={432}
+  nodes={[
+    { x: 0, y: 40, name: "Browser", text: "splits the file" },
+    { x: 284, y: 40, name: "Go API", text: "signs and tracks" },
+    { x: 568, y: 40, name: "NATS JetStream", text: "job queue" },
+    { x: 852, y: 40, name: "Workers", text: "FFmpeg" },
+    { x: 568, y: 188, name: "PostgreSQL", text: "uploads and jobs" },
+    { x: 284, y: 336, name: "S3 storage", text: "pieces, then results", focal: true },
+  ]}
+  lines={[
+    { points: [[188, 76], [284, 76]], label: "start", at: [236, 60] },
+    { points: [[472, 76], [568, 76]], label: "done", at: [520, 60] },
+    { points: [[756, 76], [852, 76]], label: "job", at: [804, 60] },
+    { points: [[378, 112], [378, 224], [568, 224]], label: "progress", at: [472, 208] },
+    { points: [[912, 112], [912, 224], [756, 224]], label: "progress", at: [834, 208] },
+    { points: [[94, 112], [94, 372], [284, 372]], label: "pieces, 6 at once", at: [190, 356], focal: true },
+    { points: [[980, 112], [980, 372], [472, 372]], label: "read the file, store the result", at: [726, 356] },
+  ]}
+/>
+
+## When something goes wrong
+
+- An interrupted upload picks up where it stopped, even after a reload.
+- Cancelling sends one event, and a cleanup worker removes every piece already stored.
+- Small files use 5 MB pieces. Files over 5 GB use pieces of up to 100 MB, to save round trips.

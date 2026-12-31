@@ -1,0 +1,10 @@
+.sheet { margin: var(--space-5) 0; overflow-x: auto; scrollbar-width: thin; }
+.sheet svg { width: 100%; min-width: 860px; }
+.line { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.line.focal { stroke: var(--ink); stroke-width: 2; }
+.sheet rect { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
+.focal rect { stroke: var(--ink); stroke-width: 2.2; }
+.sheet text { fill: var(--text); text-anchor: middle; font-family: var(--font); }
+.sheet .title { font-size: 19px; font-weight: 700; }
+.sheet .note, .sheet .label { fill: var(--muted); font-size: 15.5px; }
+.sheet .label.focal { fill: var(--ink); }
